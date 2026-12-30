@@ -1,8 +1,26 @@
 {
   "2026-12-30-kirpi-ikilemi": {
-    "sonuc": "hata",
+    "sonuc": "silindi",
     "medya": "18296426977288465",
-    "zaman": "2026-12-30T12:48:39+00:00",
-    "mesaj": "HTTP 400: {\"error\":{\"message\":\"(#10) Insufficient permissions to access this data\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ar4bho3GhhAGPXkpeNZf2Ql\"}}"
+    "not": "Kanal sahibi elle sildi",
+    "zaman": "2026-12-30"
+  },
+  "2026-12-30-buridanin-esegi": {
+    "sonuc": "silindi",
+    "medya": "18123452555605051",
+    "not": "Kanal sahibi elle sildi",
+    "zaman": "2026-12-30"
+  },
+  "2026-12-30-pazartesi-baslarim": {
+    "sonuc": "silindi",
+    "medya": "18008551566106674",
+    "not": "Kanal sahibi elle sildi",
+    "zaman": "2026-12-30"
+  },
+  "2026-12-30-telefonsuz-bir-dakika": {
+    "sonuc": "silindi",
+    "medya": "18122831414082926",
+    "not": "Kanal sahibi elle sildi",
+    "zaman": "2026-12-30"
   }
 }
