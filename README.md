@@ -6,3 +6,8 @@ Büyük sorular, çöp adamlar. Instagram felsefe kanalının yayın reposu.
 - Her çalışmada en fazla bir video paylaşılır; sonuçlar `durum.json` dosyasındadır.
 - `durum.json` içinde kaydı olan video tekrar denenmez. Hatalı bir videoyu yeniden denemek için kaydını sil ve Actions > Instagram > Run workflow > `yayinla` seç.
 - Anahtar yalnızca `IG_TOKEN` adlı Actions secret'ında durur. Repo herkese açık: anahtarı hiçbir dosyaya yazma.
+
+## Tasarım
+
+- `motor.py`: sabit tasarım (renkler, yazı tipleri, daire sahne, müzik, geçişler). Değiştirme.
+- `bolumler/`: her videonun sahne kodu. Örnek: `PYTHONPATH=. python3 bolumler/2026-12-30-kirpi-ikilemi.py uret cikti/video.mp4`
