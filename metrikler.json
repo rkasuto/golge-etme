@@ -3,7 +3,7 @@
     {
       "tarih": "2026-12-30",
       "takipci": 0,
-      "gonderi": 2
+      "gonderi": 4
     }
   ],
   "videolar": {
@@ -13,7 +13,7 @@
       "gunler": [
         {
           "tarih": "2026-12-30",
-          "yayindan_sonra_saat": 3,
+          "yayindan_sonra_saat": 4,
           "goruntulenme": 116,
           "goruntuleyen": 104,
           "begeni": 2,
@@ -21,7 +21,7 @@
           "kaydetme": 1,
           "paylasim": 1,
           "etkilesim": 4,
-          "ort_izleme_sn": 6.9,
+          "ort_izleme_sn": 7.4,
           "atlama_orani": 73.3
         }
       ]
@@ -34,18 +34,56 @@
           "tarih": "2026-12-30",
           "yayindan_sonra_saat": 3,
           "goruntulenme": 127,
-          "goruntuleyen": 103,
+          "goruntuleyen": 104,
           "begeni": 0,
           "yorum": 0,
           "kaydetme": 0,
           "paylasim": 0,
           "etkilesim": 0,
-          "ort_izleme_sn": 6.4,
+          "ort_izleme_sn": 7.4,
           "atlama_orani": 55.8
+        }
+      ]
+    },
+    "2026-12-30-pazartesi-baslarim": {
+      "adres": "https://www.instagram.com/reel/DhkqDfTu2iJ/",
+      "yayin": "2026-12-30T12:31:20+00:00",
+      "gunler": [
+        {
+          "tarih": "2026-12-30",
+          "yayindan_sonra_saat": 0,
+          "goruntulenme": 0,
+          "goruntuleyen": 0,
+          "begeni": 0,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 0,
+          "ort_izleme_sn": 0.0,
+          "atlama_orani": 0
+        }
+      ]
+    },
+    "2026-12-30-telefonsuz-bir-dakika": {
+      "adres": "https://www.instagram.com/reel/DhkqH3TO4zH/",
+      "yayin": "2026-12-30T12:31:56+00:00",
+      "gunler": [
+        {
+          "tarih": "2026-12-30",
+          "yayindan_sonra_saat": 0,
+          "goruntulenme": 0,
+          "goruntuleyen": 0,
+          "begeni": 0,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 0,
+          "ort_izleme_sn": 43.7,
+          "atlama_orani": 0
         }
       ]
     }
   },
-  "guncelleme": "2026-12-30T12:16:02+00:00",
+  "guncelleme": "2026-12-30T12:48:40+00:00",
   "hatalar": {}
 }
