@@ -45,17 +45,28 @@ def hesap():
     if not TOKEN:
         raise Hata("IG_TOKEN bulunamadı. GitHub'da Settings > Secrets and variables > Actions altında olmalı.")
     adaylar = [os.environ["IG_USER_ID"].strip()] if os.environ.get("IG_USER_ID", "").strip() else []
+    notlar = []
     if not adaylar:
-        d = istek(f"{API}/debug_token?" + urllib.parse.urlencode({"input_token": TOKEN})).get("data", {})
-        if d.get("is_valid") is False:
-            raise Hata("Anahtar geçersiz ya da süresi dolmuş.")
-        for k in d.get("granular_scopes", []):
-            if k.get("scope") in ("instagram_content_publish", "instagram_basic"):
-                adaylar += [x for x in k.get("target_ids", []) if x not in adaylar]
-        if d.get("scopes") and "instagram_content_publish" not in d["scopes"]:
-            raise Hata("Anahtarda instagram_content_publish izni yok. İzinler: " + ", ".join(d["scopes"]))
+        def dene(yol):
+            try:
+                return istek(f"{API}/{yol}")
+            except (Hata, OSError) as e:
+                notlar.append(f"{yol.split('?')[0]}: {e}")
+                return {}
+        def ekle(liste):
+            adaylar.extend(x["id"] for x in liste.get("data", []) if x.get("id") and x["id"] not in adaylar)
+        ekle(dene("me/assigned_instagram_accounts?fields=id,username"))
+        if not adaylar:
+            isletme = dene("me?fields=client_business_id").get("client_business_id")
+            for kenar in ("instagram_accounts", "owned_instagram_accounts", "instagram_business_accounts"):
+                if isletme and not adaylar:
+                    ekle(dene(f"{isletme}/{kenar}?fields=id,username"))
+        if not adaylar:
+            for s in dene("me/accounts?fields=instagram_business_account").get("data", []):
+                if s.get("instagram_business_account"):
+                    adaylar.append(s["instagram_business_account"]["id"])
     if not adaylar:
-        raise Hata("Hesap kimliği bulunamadı. Repoya IG_USER_ID adlı bir Actions değişkeni eklenmeli.")
+        raise Hata("Hesap kimliği bulunamadı, IG_USER_ID değişkeni gerekiyor. " + " | ".join(notlar))
     bulunan = []
     for a in adaylar:
         h = istek(f"{API}/{a}?fields=id,username")
