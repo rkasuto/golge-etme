@@ -1,0 +1,56 @@
+{
+  "hesap": [
+    {
+      "tarih": "2026-12-30",
+      "takipci": 0,
+      "gonderi": 2
+    }
+  ],
+  "videolar": {
+    "2026-12-30-kirpi-ikilemi": {
+      "adres": "https://www.instagram.com/reel/DhkTbzRyA13/",
+      "yayin": "2026-12-30T09:13:42+00:00",
+      "gunler": [
+        {
+          "tarih": "2026-12-30",
+          "yayindan_sonra_saat": 3,
+          "begeni": 2,
+          "yorum": 0
+        }
+      ]
+    },
+    "2026-12-30-buridanin-esegi": {
+      "adres": "https://www.instagram.com/reel/DhkVaTuvXff/",
+      "yayin": "2026-12-30T09:30:57+00:00",
+      "gunler": [
+        {
+          "tarih": "2026-12-30",
+          "yayindan_sonra_saat": 3,
+          "begeni": 0,
+          "yorum": 0
+        }
+      ]
+    }
+  },
+  "guncelleme": "2026-12-30T12:06:31+00:00",
+  "hatalar": {
+    "2026-12-30-kirpi-ikilemi": {
+      "goruntulenme": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "goruntuleyen": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "kaydetme": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "paylasim": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "etkilesim": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "ort_izleme_sn": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "atlama_orani": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)"
+    },
+    "2026-12-30-buridanin-esegi": {
+      "goruntulenme": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "goruntuleyen": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "kaydetme": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "paylasim": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "etkilesim": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "ort_izleme_sn": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
+      "atlama_orani": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)"
+    }
+  }
+}
