@@ -12,4 +12,5 @@ Büyük sorular, çöp adamlar. Instagram felsefe kanalının yayın reposu.
 ## Tasarım
 
 - `motor.py`: sabit tasarım (renkler, yazı tipleri, daire sahne, müzik, geçişler). Değiştirme.
+- `karakter.py`: ana karakter `kisi(...)`: soru işareti saç, atkı ve kendi aklı olan gölgesi (`golge=True`). Değiştirme.
 - `bolumler/`: her videonun sahne kodu. Örnek: `PYTHONPATH=. python3 bolumler/2026-12-30-kirpi-ikilemi.py uret cikti/video.mp4`
