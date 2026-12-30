@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       komut:
-        description: "kontrol: yalnızca bağlantıyı dener. yayinla: yeni videoyu paylaşır."
+        description: "kontrol: yalnızca bağlantıyı dener. yayinla: yeni videoları paylaşır."
         type: choice
         options: [kontrol, yayinla]
         default: kontrol
@@ -23,18 +23,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 2
       - name: Çalıştır
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           SECIM: ${{ inputs.komut }}
-          ONCEKI: ${{ github.event.before }}
-        run: |
-          komut="$SECIM"
-          if [ -z "$komut" ]; then
-            komut=kontrol
-            git fetch -q --depth=1 origin "$ONCEKI" || true
-            if git diff --name-only "$ONCEKI" "$GITHUB_SHA" 2>/dev/null | grep -q '^videolar/.*/video\.mp4$'; then komut=yayinla; fi
-          fi
-          python3 yayinla.py "$komut"
+        run: python3 yayinla.py "${SECIM:-otomatik}"

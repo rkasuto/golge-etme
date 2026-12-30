@@ -1,7 +1,8 @@
 """Gölge Etme: videolar/<ad>/ klasöründeki yeni videoyu Instagram'da Reels olarak yayınlar.
 
   python yayinla.py kontrol   anahtarı ve hesabı dener, hiçbir şey paylaşmaz
-  python yayinla.py yayinla   durum.json'da kaydı olmayan ilk videoyu paylaşır
+  python yayinla.py yayinla   durum.json'da kaydı olmayan videoları sırayla paylaşır
+  python yayinla.py otomatik  yeni video varsa yayinla, yoksa kontrol
 
 Her klasörde video.mp4 ve aciklama.txt bulunur. Anahtar yalnızca IG_TOKEN ortam değişkeninden okunur.
 """
@@ -116,14 +117,26 @@ def kontrol():
     return d["kontrol"]["sonuc"] == "tamam"
 
 
-def yayinla():
-    d = oku()
-    yeni = [p for p in sorted(pathlib.Path("videolar").iterdir())
+def yeniler(d):
+    return [p for p in sorted(pathlib.Path("videolar").iterdir())
             if (p / "video.mp4").is_file() and (p / "aciklama.txt").is_file() and p.name not in d["videolar"]]
-    if not yeni:
+
+
+def yayinla():
+    if not yeniler(oku()):
         print("Yeni video yok.")
         return True
-    p = yeni[0]  # her çalışmada en fazla bir paylaşım
+    tamam = True
+    for _ in range(5):  # arka arkaya gelen videolar için üst sınır
+        yeni = yeniler(oku())
+        if not yeni:
+            break
+        tamam = paylas(yeni[0]) and tamam
+    return tamam
+
+
+def paylas(p):
+    d = oku()
     k = d["videolar"][p.name] = {"sonuc": "basladi", "zaman": simdi()}
     yaz(d)
     kaydet(f"{p.name}: paylaşım başladı")
@@ -168,6 +181,8 @@ def yayinla():
 
 if __name__ == "__main__":
     komut = sys.argv[1] if len(sys.argv) == 2 else ""
+    if komut == "otomatik":
+        komut = "yayinla" if yeniler(oku()) else "kontrol"
     if komut not in ("kontrol", "yayinla"):
         sys.exit(__doc__)
     sys.exit(0 if {"kontrol": kontrol, "yayinla": yayinla}[komut]() else 1)
