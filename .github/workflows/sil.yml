@@ -1,0 +1,34 @@
+name: Eski videoları sil
+on:
+  push:
+    branches: [main]
+    paths: ["sil.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sil
+  cancel-in-progress: false
+jobs:
+  sil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Sil
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: python3 sil.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name golge-etme-bot
+          git config user.email golge-etme-bot@users.noreply.github.com
+          git add silme.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Silme sonucu"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1

@@ -53,8 +53,10 @@ def calistir():
         m["hesap"] = ekle(m["hesap"], {"tarih": gun, "takipci": b.get("followers_count"), "gonderi": b.get("media_count")})
     except (Hata, OSError) as e:
         hatalar["hesap"] = temizle(str(e))
+    p = pathlib.Path("silme.json")  # Instagram'dan silinenler artık okunamaz
+    silinen = {ad for ad, k in json.loads(p.read_text("utf-8")).items() if k.get("sonuc") == "silindi"} if p.exists() else set()
     for ad, k in oku()["videolar"].items():
-        if k.get("sonuc") != "yayinlandi" or not k.get("medya"):
+        if k.get("sonuc") != "yayinlandi" or not k.get("medya") or ad in silinen:
             continue
         s, ht = istatistik(k["medya"])
         if ht:  # izin yoksa beğeni ve yorum gönderinin kendisinden okunur
