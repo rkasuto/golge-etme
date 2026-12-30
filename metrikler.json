@@ -14,8 +14,15 @@
         {
           "tarih": "2026-12-30",
           "yayindan_sonra_saat": 3,
+          "goruntulenme": 116,
+          "goruntuleyen": 104,
           "begeni": 2,
-          "yorum": 0
+          "yorum": 0,
+          "kaydetme": 1,
+          "paylasim": 1,
+          "etkilesim": 4,
+          "ort_izleme_sn": 6.9,
+          "atlama_orani": 73.3
         }
       ]
     },
@@ -26,31 +33,19 @@
         {
           "tarih": "2026-12-30",
           "yayindan_sonra_saat": 3,
+          "goruntulenme": 127,
+          "goruntuleyen": 103,
           "begeni": 0,
-          "yorum": 0
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 0,
+          "ort_izleme_sn": 6.4,
+          "atlama_orani": 55.8
         }
       ]
     }
   },
-  "guncelleme": "2026-12-30T12:06:31+00:00",
-  "hatalar": {
-    "2026-12-30-kirpi-ikilemi": {
-      "goruntulenme": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "goruntuleyen": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "kaydetme": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "paylasim": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "etkilesim": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "ort_izleme_sn": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "atlama_orani": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)"
-    },
-    "2026-12-30-buridanin-esegi": {
-      "goruntulenme": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "goruntuleyen": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "kaydetme": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "paylasim": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "etkilesim": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "ort_izleme_sn": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)",
-      "atlama_orani": "HTTP 400: (#10) Application does not have permission for this action (kod 10/None)"
-    }
-  }
+  "guncelleme": "2026-12-30T12:16:02+00:00",
+  "hatalar": {}
 }
