@@ -1,8 +1,8 @@
 {
   "kontrol": {
-    "sonuc": "hata",
-    "mesaj": "HTTP 400: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app (kod 100/None)",
-    "zaman": "2026-12-30T09:11:30+00:00"
+    "sonuc": "tamam",
+    "hesap": "gol.geetme",
+    "zaman": "2026-12-30T09:12:00+00:00"
   },
   "videolar": {}
 }
