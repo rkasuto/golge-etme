@@ -1,0 +1,136 @@
+import sys,math,random
+from motor import *
+def gok(c,t,mx=540):
+    r=random.Random(7)
+    for i in range(26):c.daire(r.uniform(110,970),r.uniform(420,660),3+1.5*math.sin(t*2+i),0,KREM)
+    my=520+((mx-540)/300)**2*60
+    c.daire(mx,my,46,0,HARDAL);c.daire(mx-20,my-13,40,0,c.zem);c.zemin()
+def saman(c,x):
+    p=[(x+118*math.cos(a),ZEMIN-4-150*math.sin(a)) for a in[math.pi*i/16 for i in range(17)]]
+    c.poly(p,HARDAL,8)
+    for dx,dy,e in((-62,-34,14),(-30,-84,-12),(8,-40,10),(40,-92,12),(66,-36,-14),(-4,-122,8)):c.line([(x+dx,ZEMIN+dy),(x+dx+e,ZEMIN+dy-26)],6,KOYU)
+def esekbas(c,x,y,look=0,kul=0,goz="acik",agiz=0,sark=0):
+    """x,y: kafa merkezi. sark: 0 dik kulak, 1 dusuk kulak"""
+    for e in(-1,1):
+        a=e*(158-88*sark)+kul*e;k0=(x+e*30,y-48)
+        k1=pt(k0,a,62);k2=pt(k1,a-e*14*(1-sark)-e*30*sark,62)
+        c.egri(k0,k1,k2,42);c.egri(k0,k1,k2,24,GRI)
+    c.daire(x,y,70,9,GRI)
+    mx=x+look*34;my=y+48
+    c.d.ellipse([(mx-56)*S,(my-36)*S,(mx+56)*S,(my+40)*S],fill=KREM,outline=c.ink if not c.gece else KOYU,width=8*S)
+    for e in(-1,1):
+        c.daire(mx+e*20,my-10,6,0,KOYU);ex=x+look*24+e*26;ey=y-18
+        if goz=="kapali":c.egri((ex-12,ey),(ex,ey+11),(ex+12,ey),7,KOYU)
+        else:c.daire(ex,ey,10,0,KOYU)
+    if agiz:c.daire(mx,my+16,4+7*agiz,0,KOYU)
+    else:c.line([(mx-14,my+17),(mx+14,my+17)],6,KOYU)
+def esek(c,x,look=0,kul=0,cok=0,goz="acik",adim=0):
+    """Onden gorunen esek; atkisi ana karakterin atkisi"""
+    by=950+78*cok
+    c.egri((x+80,by-20),(x+128,by+10-40*math.sin(adim)),(x+116,by+64),10);c.line([(x+116,by+64),(x+118,by+80)],20)
+    for e in(-1,1):
+        up=max(0,math.sin(adim+(0 if e>0 else math.pi)))*16
+        c.egri((x+e*46,by+50),(x+e*(50+70*cok),by+90),(x+e*(48+80*cok),ZEMIN-8-up),30)
+        c.egri((x+e*46,by+50),(x+e*(50+70*cok),by+90),(x+e*(48+80*cok),ZEMIN-8-up),14,GRI)
+    c.d.ellipse([(x-92)*S,(by-80)*S,(x+92)*S,(by+80)*S],fill=GRI,outline=c.ink,width=9*S)
+    hy=by-118+44*cok
+    c.egri((x-58,hy+88),(x,hy+122),(x+58,hy+88),26,MERCAN);c.egri((x+36,hy+100),(x+62,hy+130),(x+52,hy+172-20*cok),22,MERCAN)
+    esekbas(c,x+look*16,hy,look,kul,goz,0,cok)
+def s1(c,t):
+    gok(c,t,400);saman(c,300);saman(c,780)
+    L=git(t,.35,.35,0,-1)+git(t,1.35,.45,0,2);esek(c,540,L,5*math.sin(t*5))
+def s2(c,t):
+    gok(c,t,git(t,0,2.8,400,700));saman(c,300);saman(c,780)
+    dx=git(t,.1,.55,0,-62)+git(t,.75,.75,0,124)+git(t,1.7,.6,0,-62)
+    L=git(t,.0,.2,0,-1)+git(t,.65,.3,0,2)+git(t,1.6,.3,0,-1);esek(c,540+dx,L,6*math.sin(t*7),adim=t*13 if t<2.3 else 0)
+    if t>2.0:c.yazi(540,660,"?",git(t,2.0,.25,20,92),HARDAL)
+def s3(c,t):
+    gok(c,t,720);saman(c,300);saman(c,780);k=git(t,.35,.7,0,1)
+    esek(c,540,0,3*math.sin(t*3)*(1-k),k,"kapali" if t>1.1 else "acik")
+    if 1.2<t:
+        for n,dx in enumerate((-150,150)):
+            u=git(t,1.25+n*.3,.25,0,1)
+            if u>.1:c.yazi(540+dx*.75,800-n*36-8*math.sin(t*4+n),"gurr",44*u,HARDAL,"i")
+def balon(c,x,y,t,u,uc,en):
+    """konusma balonu; uc: kuyrugun ucu"""
+    if u<.08:return
+    e=en/2*u;h=44*u
+    c.poly([(x-16+(uc[0]-x)*.25,y+h-10),(x+(uc[0]-x)*.6,y+h+(uc[1]-y-h)*u),(x+22+(uc[0]-x)*.25,y+h-10)],KREM,7)
+    c.d.rounded_rectangle([(x-e)*S,(y-h)*S,(x+e)*S,(y+h)*S],radius=int(34*u*S),fill=KREM,outline=KOYU,width=7*S)
+    c.line([(x-12+(uc[0]-x)*.25,y+h-4),(x+18+(uc[0]-x)*.25,y+h-4)],9,KREM)
+    c.yazi(x,y-2,t,40*u,KOYU,"s")
+def dukkan(c,x,ad,kapak=0):
+    c.poly([(x-92,800),(x+92,800),(x+92,ZEMIN),(x-92,ZEMIN)],KREM,9)
+    c.poly([(x-92,985),(x+92,985),(x+92,ZEMIN),(x-92,ZEMIN)],GRI,8)
+    c.line([(x-104,985),(x+104,985)],14)
+    c.egri((x-34,962),(x,880),(x+34,962),8);c.line([(x-46,964),(x+46,964)],9);c.daire(x,914,8,0,KOYU)   # kapakli tabak
+    if kapak>0:
+        yb=812+(ZEMIN-812)*kapak
+        c.poly([(x-92,800),(x+92,800),(x+92,yb),(x-92,yb)],GRI,9)
+        y=838
+        while y<yb-8:c.line([(x-80,y),(x+80,y)],4);y+=30
+        if kapak>.97:c.poly([(x-76,918),(x+76,918),(x+76,980),(x-76,980)],KREM,7);c.yazi(x,947,"KAPALI",34,KOYU,"s")
+    w=208/6
+    for i in range(6):
+        a=x-104+i*w;c.poly([(a,770),(a+w,770),(a+w,822),(a+w/2,838),(a,822)],HARDAL if i%2 else KREM,6)
+    c.poly([(x-86,706),(x+86,706),(x+86,768),(x-86,768)],KOYU,6);c.yazi(x,735,ad,40,KREM,"s")
+def sokak(c,t,gx,gy,kap=0,ma="duz",mb="duz",la=0,lb=0,kA=((-22,-8),(22,8)),kB=((-22,-8),(22,8)),kirp=False,ziplama=0):
+    c.daire(gx,gy,46,0,HARDAL);c.zemin();dukkan(c,284,"DÖNER",kap);dukkan(c,796,"PİDE",kap)
+    k=kirp or t%2.4<.1
+    c.adam(612,ZEMIN-ziplama,.68,kollar=kB,mood=mb,look=lb,kirp=k,atki=False)
+    c.adam(468,ZEMIN-ziplama,.68,kollar=kA,mood=ma,look=la,kirp=k,dalga=5*math.sin(t*3))
+def omuz(u):return ((-22,-8-150*u),(22,8+150*u))
+def s4(c,t):
+    a=git(t,.45,.3,0,1);b=git(t,1.55,.3,0,1)
+    sokak(c,t,540,500,la=git(t,.1,.3,0,.8),lb=git(t,.1,.3,0,-.8),ma="mutlu",mb="mutlu",kA=((-22,-8),(22-6*a,8+146*a)),kB=((-22+6*b,-8-146*b),(22,8)))
+    balon(c,400,610,"Sen seç.",a,(462,722),210);balon(c,684,610,"Yok, sen seç.",b,(620,722),310)
+def s5(c,t):
+    a=git(t,.35,.25,0,1);b=git(t,1.25,.25,0,1)
+    sokak(c,t,git(t,0,3.2,480,770),git(t,0,3.2,490,660),la=git(t,2.1,.3,.8,-.8),lb=git(t,2.1,.3,-.8,.8),kA=omuz(a),kB=omuz(b))
+    balon(c,384,610,"Fark etmez.",a,(462,722),262);balon(c,680,610,"Bana da.",b,(620,722),226)
+def s6(c,t):
+    k=ease((t-.35)/.4)
+    sokak(c,t,820,690,k,ma="saskin" if t>.6 else "duz",mb="saskin" if t>.6 else "duz",la=git(t,.7,.2,0,-.9)+git(t,1.5,.3,0,1.8),lb=git(t,.7,.2,0,.9)+git(t,1.5,.3,0,-1.8),kA=omuz(git(t,.6,.25,0,.85)),kB=omuz(git(t,.6,.25,0,.85)),ziplama=22*max(0,math.sin((t-.72)/.3*math.pi)) if .72<t<1.02 else 0)
+def simit(c,x,y,yon):
+    """yarim simit"""
+    P=[(x+yon*math.sin(a)*40,y-math.cos(a)*36) for a in[math.pi*i/12 for i in range(13)]]
+    for w,col in((36,KOYU),(22,HARDAL)):
+        c.d.line([(a*S,b*S) for a,b in P],fill=col,width=w*S,joint="curve")
+        for a,b in(P[0],P[-1]):c.d.ellipse([(a-w/2)*S,(b-w/2)*S,(a+w/2)*S,(b+w/2)*S],fill=col)
+    for i in(2,4,6,8,10):c.daire(P[i][0]+(3 if i%4 else -3),P[i][1],3,0,KREM)
+def masa(c,t,la,lb,ma,mb,es=None,sol=1,kA=((-24,10),(40,75)),kB=((-40,-75),(24,-10)),simitler=True):
+    c.daire(540,466,38,0,HARDAL);c.zemin();k=t%2.5<.1
+    c.adam(290,ZEMIN,.86,kollar=kA,mood=ma,look=la,kirp=k,dalga=4*math.sin(t*3))
+    c.adam(790,ZEMIN,.86,kollar=kB,mood=mb,look=lb,kirp=k,atki=False)
+    if es:es()
+    c.poly([(380,962),(700,962),(700,ZEMIN),(380,ZEMIN)],KREM,9)
+    for x in(420,500,580,660):c.line([(x,1000),(x,1072)],5,GRI)
+    c.line([(364,958),(716,958)],18)
+    simit(c,466,902,-1) if sol else None
+    simit(c,614,902,1)
+def s7(c,t):
+    a=git(t,.6,.25,0,1);b=git(t,1.6,.25,0,1)
+    L=git(t,.1,.3,.3,.9);masa(c,t,L,-L,"duz","duz")
+    balon(c,400,560,"Sen seç.",a,(318,640),210);balon(c,668,560,"Yok, sen seç.",b,(762,640),310)
+def s8(c,t):
+    u=git(t,.35,.4,0,1)-git(t,1.35,.25,0,.62)+git(t,1.75,.3,0,.62);al=t<1.55
+    y=1090-300*u;cig=t>2.0
+    def es():esekbas(c,540,y,git(t,.8,.2,0,-1)+git(t,1.65,.2,0,1),6*math.sin(t*6),"kapali" if cig else "acik",abs(math.sin(t*9)) if cig else 0)
+    m="saskin" if t>.6 else "duz"
+    masa(c,t,.9,-.9,m,m,es,al)
+    if cig:
+        for i in range(4):
+            q=(t*1.6+i*.25)%1;c.daire(540+(-1)**i*(44+34*q),y+66+70*q,5,0,HARDAL)
+B=dict(dusunur="Buridan’a atfedilir",baslik="Buridan’ın Eşeği",kanal="Gölge Etme",sahneler=[
+ dict(sure=2.8,gece=True,yazi="Aç bir eşek. İki yanında birbirinin aynı saman.",ciz=s1),
+ dict(sure=2.8,gece=True,yazi="Hangisini seçeceğini bir türlü bilemiyor.",ciz=s2),
+ dict(sure=2.7,gece=True,yazi="Samanların ortasında aç kalıyor.",ciz=s3),
+ dict(sure=3.0,yazi="Bir de akşam yemeği seçen iki kişi düşün.",ciz=s4),
+ dict(sure=2.9,yazi="Kimse seçmiyor. Vakit geçiyor.",ciz=s5),
+ dict(sure=3.0,yazi="Sen seçmeyince, senin yerine zaman seçiyor.",ciz=s6),
+ dict(sure=3.0,yazi="Geriye tek simit kalıyor. Ortadan ikiye bölüyorlar.",ciz=s7),
+ dict(sure=3.6,yazi="Hep “fark etmez” diyen kim?",son="Ona gönder.",ciz=s8)],
+ efekt=[(.4,"pop"),(1.5,"pop"),(3.0,"adim"),(3.6,"adim"),(4.8,"pop"),(6.3,"adim"),(8.75,"pop"),(9.85,"pop"),(11.65,"pop"),(12.55,"pop"),(14.9,"dik"),(14.95,"adim"),(17.8,"pop"),(18.8,"pop"),(20.6,"pop"),(21.75,"dik"),(22.3,"cin")])
+if __name__=="__main__":
+    if sys.argv[1]=="on":onizle(B,[(0,.8),(0,2.2),(1,2.5),(2,2.2),(3,2.2),(4,1.8),(5,.6),(5,1.3),(6,2.3),(7,1.1),(7,1.6),(7,2.8)],"cikti/on.png")
+    else:uret(B,sys.argv[2])
