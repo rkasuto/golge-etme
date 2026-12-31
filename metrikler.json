@@ -94,7 +94,7 @@
       "gunler": [
         {
           "tarih": "2026-12-31",
-          "yayindan_sonra_saat": 21,
+          "yayindan_sonra_saat": 26,
           "goruntulenme": 112,
           "goruntuleyen": 102,
           "begeni": 1,
@@ -113,7 +113,7 @@
       "gunler": [
         {
           "tarih": "2026-12-31",
-          "yayindan_sonra_saat": 17,
+          "yayindan_sonra_saat": 21,
           "goruntulenme": 127,
           "goruntuleyen": 117,
           "begeni": 1,
@@ -132,7 +132,7 @@
       "gunler": [
         {
           "tarih": "2026-12-31",
-          "yayindan_sonra_saat": 16,
+          "yayindan_sonra_saat": 21,
           "goruntulenme": 127,
           "goruntuleyen": 115,
           "begeni": 1,
@@ -151,7 +151,7 @@
       "gunler": [
         {
           "tarih": "2026-12-31",
-          "yayindan_sonra_saat": 16,
+          "yayindan_sonra_saat": 21,
           "goruntulenme": 130,
           "goruntuleyen": 98,
           "begeni": 3,
@@ -165,6 +165,6 @@
       ]
     }
   },
-  "guncelleme": "2026-12-31T09:44:40+00:00",
+  "guncelleme": "2026-12-31T14:33:29+00:00",
   "hatalar": {}
 }
