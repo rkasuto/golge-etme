@@ -14,6 +14,11 @@
       "tarih": "2027-01-01",
       "takipci": 2,
       "gonderi": 6
+    },
+    {
+      "tarih": "2027-01-02",
+      "takipci": 567,
+      "gonderi": 7
     }
   ],
   "videolar": {
@@ -122,6 +127,19 @@
           "etkilesim": 1,
           "ort_izleme_sn": 6.1,
           "atlama_orani": 60.4
+        },
+        {
+          "tarih": "2027-01-02",
+          "yayindan_sonra_saat": 73,
+          "goruntulenme": 125,
+          "goruntuleyen": 112,
+          "begeni": 6,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 6,
+          "ort_izleme_sn": 6.1,
+          "atlama_orani": 59.5
         }
       ]
     },
@@ -154,6 +172,19 @@
           "etkilesim": 1,
           "ort_izleme_sn": 5.2,
           "atlama_orani": 54.6
+        },
+        {
+          "tarih": "2027-01-02",
+          "yayindan_sonra_saat": 69,
+          "goruntulenme": 142,
+          "goruntuleyen": 130,
+          "begeni": 6,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 6,
+          "ort_izleme_sn": 5.1,
+          "atlama_orani": 56.2
         }
       ]
     },
@@ -186,6 +217,19 @@
           "etkilesim": 2,
           "ort_izleme_sn": 6.2,
           "atlama_orani": 53.5
+        },
+        {
+          "tarih": "2027-01-02",
+          "yayindan_sonra_saat": 68,
+          "goruntulenme": 149,
+          "goruntuleyen": 132,
+          "begeni": 7,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 1,
+          "etkilesim": 8,
+          "ort_izleme_sn": 6.0,
+          "atlama_orani": 55.8
         }
       ]
     },
@@ -218,6 +262,19 @@
           "etkilesim": 3,
           "ort_izleme_sn": 7.4,
           "atlama_orani": 51.9
+        },
+        {
+          "tarih": "2027-01-02",
+          "yayindan_sonra_saat": 68,
+          "goruntulenme": 146,
+          "goruntuleyen": 113,
+          "begeni": 10,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 10,
+          "ort_izleme_sn": 7.1,
+          "atlama_orani": 54.7
         }
       ]
     },
@@ -237,6 +294,19 @@
           "etkilesim": 0,
           "ort_izleme_sn": 6.0,
           "atlama_orani": 54.3
+        },
+        {
+          "tarih": "2027-01-02",
+          "yayindan_sonra_saat": 45,
+          "goruntulenme": 138,
+          "goruntuleyen": 124,
+          "begeni": 9,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 9,
+          "ort_izleme_sn": 5.6,
+          "atlama_orani": 57.7
         }
       ]
     },
@@ -256,10 +326,42 @@
           "etkilesim": 0,
           "ort_izleme_sn": 3.2,
           "atlama_orani": 77.8
+        },
+        {
+          "tarih": "2027-01-02",
+          "yayindan_sonra_saat": 28,
+          "goruntulenme": 138,
+          "goruntuleyen": 127,
+          "begeni": 13,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 13,
+          "ort_izleme_sn": 4.2,
+          "atlama_orani": 58.7
+        }
+      ]
+    },
+    "2027-01-01-hic-degismemissin": {
+      "adres": "https://www.instagram.com/reel/DhqUC-bSt98/",
+      "yayin": "2027-01-01T17:14:29+00:00",
+      "gunler": [
+        {
+          "tarih": "2027-01-02",
+          "yayindan_sonra_saat": 21,
+          "goruntulenme": 178,
+          "goruntuleyen": 147,
+          "begeni": 14,
+          "yorum": 0,
+          "kaydetme": 0,
+          "paylasim": 0,
+          "etkilesim": 14,
+          "ort_izleme_sn": 6.2,
+          "atlama_orani": 55.1
         }
       ]
     }
   },
-  "guncelleme": "2027-01-01T14:58:03+00:00",
+  "guncelleme": "2027-01-02T13:44:45+00:00",
   "hatalar": {}
 }
